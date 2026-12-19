@@ -1,4 +1,4 @@
-# FDU AI PJ1: Street View Digit Recognition
+# AI PJ1: Street View Digit Recognition
 
 A PyTorch course project for MCHAR multi-digit recognition using DenseNet, EfficientNet and an ensemble.
 
