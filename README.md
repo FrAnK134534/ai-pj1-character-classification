@@ -1,29 +1,25 @@
-# AI PJ1: Street View Digit Recognition
+# Street View Digit Recognition
 
-A PyTorch course project for MCHAR multi-digit recognition using DenseNet, EfficientNet and an ensemble.
+Multi-digit recognition with DenseNet and EfficientNet, plus detection and sliced inference experiments.
 
-## Files
+## Recognition and detection
 
-`densenet.py` and `efficientnet.py` train and predict with the respective models.
+The initial AI project uses DenseNet and EfficientNet for multi-digit recognition. The computer vision extension adds detector training, image slicing and prediction fusion. The shared classifiers are stored once.
 
-`ensemble_efficientnet_and_densenet.py` loads two checkpoints for ensemble prediction.
+| File | Role |
+| --- | --- |
+| `densenet.py`, `efficientnet.py` | Train and evaluate the classifiers |
+| `essemble_efficientnet_and_densenet.py` | Combine the two prediction streams |
+| `convert_to_yolo.py`, `train_yolo.py` | Prepare labels and train the detector |
+| `predict_with_sahi.py` | Sliced detection and recognition using SAHI and weighted box fusion |
+| `cut.py` | Earlier detector and recognizer training draft |
 
-## Dependencies
+## Setup
 
-Python, PyTorch, torchvision, pandas, NumPy, Pillow, requests, matplotlib, tqdm and torchsummary are required.
+The classifier scripts use PyTorch, torchvision, pandas, NumPy, Pillow, requests, matplotlib, tqdm and torchsummary. The extension also uses Ultralytics, SAHI, timm, safetensors and ensemble-boxes. Select compatible CUDA builds and review the paths before training.
 
-Versions were not pinned. Choose compatible PyTorch and torchvision builds for the platform. The scripts use CUDA.
+Provide `mchar_data_list_0515.csv` for the original data loader. Review the dataset URLs before running the loader. The detector script expects `mchar_yolo.yaml`. Supply the dataset, configuration and matching model checkpoints separately.
 
-## Data and use
+## Incomplete draft
 
-The training scripts read `mchar_data_list_0515.csv` and download and extract data from its links into `dataset/`.
-
-The list, dataset, trained weights and report are not included. Obtain suitable data separately and check the paths before running.
-
-From the project root, run `python densenet.py` or `python efficientnet.py`. Training writes checkpoints and predictions.
-
-Check checkpoint and test data paths in the ensemble script before running it.
-
-## Status
-
-Dependencies were not installed and the scripts were not run during curation. Compatibility and results remain unverified.
+The local `cut.py` ended partway through `Trainer.predict` at line 418. Its training routines are preserved. The incomplete prediction method now raises an explicit error and retains the available fragment as comments. The separate `predict_with_sahi.py` script contains the sliced inference implementation.
